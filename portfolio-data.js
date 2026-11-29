@@ -15,6 +15,7 @@ window.PORTFOLIO_DATA = {
     linkedin: "https://linkedin.com/in/akshara-p-441674381",
     github: "https://github.com/vasakb",
     leetcode: "https://leetcode.com/u/ZAJaFlp8YM/",
+    resumeUrl: "Akshara_P_Resume.pdf",
   },
 
   highlights: [
@@ -63,7 +64,7 @@ window.PORTFOLIO_DATA = {
         "Worked on deployment using Vercel, Render, and MongoDB Atlas.",
       ],
       deploymentNotes: "Deployed with Vercel, Render, and MongoDB Atlas.",
-      githubUrl: "",
+      githubUrl: "https://github.com/vasakb/uber-clone-",
       liveUrl: "https://uber-clone-frontend-7tumnfipw-aksharaguru123-3517s-projects.vercel.app/",
     },
     {
@@ -84,7 +85,7 @@ window.PORTFOLIO_DATA = {
         "Integrated frontend pages with backend services.",
       ],
       deploymentNotes: "Live deployment hosted on Render.",
-      githubUrl: "",
+      githubUrl: "https://github.com/vasakb/e-commerce-scatch",
       liveUrl: "https://e-commerce-scatch.onrender.com",
     },
     {
@@ -105,7 +106,7 @@ window.PORTFOLIO_DATA = {
         "Implemented backend routing and application functionality using Node.js and Express.js.",
       ],
       deploymentNotes: "Live deployment hosted on Render.",
-      githubUrl: "",
+      githubUrl: "https://github.com/vasakb/Lost-and-Found",
       liveUrl: "https://lost-and-found-5py5.onrender.com",
     },
   ],

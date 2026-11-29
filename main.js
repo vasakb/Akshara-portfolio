@@ -106,6 +106,16 @@
       heroActions.insertBefore(lcLink, emailBtn);
     }
 
+    if (heroActions && profile.resumeUrl) {
+      const resumeLink = document.createElement("a");
+      resumeLink.href = profile.resumeUrl;
+      resumeLink.target = "_blank";
+      resumeLink.rel = "noopener noreferrer";
+      resumeLink.className = "btn btn-secondary";
+      resumeLink.textContent = "Resume (PDF)";
+      heroActions.insertBefore(resumeLink, emailBtn);
+    }
+
     if (highlightsGrid) {
       highlightsGrid.innerHTML = highlights
         .map(
