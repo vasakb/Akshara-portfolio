@@ -10,6 +10,7 @@
   const mobileNav = document.getElementById("mobile-nav");
   const projectsGrid = document.getElementById("projects-grid");
   const skillsGrid = document.getElementById("skills-grid");
+  const profilesGrid = document.getElementById("profiles-grid");
   const highlightsGrid = document.getElementById("highlights-grid");
   const educationCard = document.getElementById("education-card");
   const filterButtons = document.querySelectorAll(".filter-btn");
@@ -84,6 +85,7 @@
     setText("hero-degree", profile.degreeTag);
 
     const heroActions = document.getElementById("hero-actions");
+    const emailBtn = document.getElementById("hero-email");
     if (heroActions && profile.github) {
       const ghLink = document.createElement("a");
       ghLink.href = profile.github;
@@ -91,8 +93,17 @@
       ghLink.rel = "noopener noreferrer";
       ghLink.className = "btn btn-secondary";
       ghLink.textContent = "GitHub";
-      const emailBtn = document.getElementById("hero-email");
       heroActions.insertBefore(ghLink, emailBtn);
+    }
+
+    if (heroActions && profile.leetcode) {
+      const lcLink = document.createElement("a");
+      lcLink.href = profile.leetcode;
+      lcLink.target = "_blank";
+      lcLink.rel = "noopener noreferrer";
+      lcLink.className = "btn btn-secondary";
+      lcLink.textContent = "LeetCode";
+      heroActions.insertBefore(lcLink, emailBtn);
     }
 
     if (highlightsGrid) {
@@ -188,6 +199,38 @@
           <p class="skill-card-subtitle">${escapeHtml(group.subtitle)}</p>
           <div class="skill-tags">
             ${group.items.map((item) => `<span class="skill-tag">${escapeHtml(item)}</span>`).join("")}
+          </div>
+        </div>`
+      )
+      .join("");
+  }
+
+  function renderCodingProfiles() {
+    if (!profilesGrid || !Array.isArray(data.codingProfiles)) return;
+
+    profilesGrid.innerHTML = data.codingProfiles
+      .map(
+        (item) => `
+        <div class="profile-card">
+          <div>
+            <div class="profile-card-head">
+              <h3 class="profile-platform">${escapeHtml(item.platform)}</h3>
+              <span class="profile-handle">${escapeHtml(item.handle)}</span>
+            </div>
+            <p class="profile-summary">${escapeHtml(item.summary)}</p>
+            <div class="profile-badges">
+              ${item.badges.map((badge) => `<span class="profile-badge">${escapeHtml(badge)}</span>`).join("")}
+            </div>
+          </div>
+          <div class="profile-card-footer">
+            <a
+              href="${escapeHtml(item.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-pill link-pill-primary"
+            >
+              ${escapeHtml(item.ctaLabel)} &nearr;
+            </a>
           </div>
         </div>`
       )
@@ -366,6 +409,7 @@
     renderProfile();
     renderProjects("all");
     renderSkills();
+    renderCodingProfiles();
     renderEducation();
     bindEvents();
 

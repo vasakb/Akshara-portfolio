@@ -767,6 +767,80 @@ textarea {
   color: var(--text-primary);
 }
 
+.profiles-block {
+  margin-top: 32px;
+}
+
+.profiles-eyebrow {
+  margin-bottom: 14px;
+}
+
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.profile-platform {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.profile-handle {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.profile-summary {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.profile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profile-badge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+}
+
+.profile-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
 /* ==========================================================================
    Education
    ========================================================================== */
@@ -1126,6 +1200,7 @@ textarea {
 
   .projects-grid,
   .skills-grid,
+  .profiles-grid,
   .highlights-grid {
     grid-template-columns: 1fr;
   }

@@ -9,18 +9,38 @@ window.PORTFOLIO_DATA = {
     location: "Bengaluru, Karnataka",
     availability: "Open to Software Development Internships & Opportunities",
     summary:
-      "Aspiring Software Developer pursuing a B.E. in Artificial Intelligence and Machine Learning, with hands-on experience building full-stack web applications using React.js, Node.js, Express.js, EJS, and MongoDB. Experienced in developing frontend interfaces, backend functionality, and integrating application components. Actively strengthening Data Structures and Algorithms skills using C++ while exploring AI/ML fundamentals and beginner-level machine learning projects.",
+      "Aspiring Software Developer pursuing a B.E. in Artificial Intelligence and Machine Learning, with hands-on experience building full-stack web applications using React.js, Node.js, Express.js, EJS, and MongoDB. Experienced in developing frontend interfaces, backend functionality, and integrating application components. Actively strengthening Data Structures and Algorithms skills using C++ (96+ problems solved on LeetCode) while exploring AI/ML fundamentals.",
     email: "aksharaguru123@gmail.com",
     phone: "7010268337",
     linkedin: "https://linkedin.com/in/akshara-p-441674381",
-    github: "",
+    github: "https://github.com/vasakb",
+    leetcode: "https://leetcode.com/u/ZAJaFlp8YM/",
   },
 
   highlights: [
     { value: "8.4 / 10", label: "First Year CGPA" },
     { value: "3", label: "Deployed Web Apps" },
-    { value: "MERN & EJS", label: "Full-Stack Focus" },
-    { value: "2025 – 2029", label: "B.E. AI & ML" },
+    { value: "96", label: "LeetCode Problems Solved" },
+    { value: "50+ Days", label: "LeetCode Consistency Badge" },
+  ],
+
+  codingProfiles: [
+    {
+      platform: "LeetCode",
+      handle: "ZAJaFlp8YM",
+      url: "https://leetcode.com/u/ZAJaFlp8YM/",
+      summary: "Consistent Data Structures & Algorithms practice in C++.",
+      badges: ["96 Problems Solved", "50+ Days Badge"],
+      ctaLabel: "View LeetCode",
+    },
+    {
+      platform: "GitHub",
+      handle: "@vasakb",
+      url: "https://github.com/vasakb",
+      summary: "Source code, full-stack web applications, and ongoing builds.",
+      badges: ["Full-Stack Projects", "React • Node.js • EJS"],
+      ctaLabel: "View GitHub",
+    },
   ],
 
   projects: [
@@ -133,7 +153,7 @@ window.PORTFOLIO_DATA = {
     focusPoints: [
       "Pursuing undergraduate engineering studies in Artificial Intelligence and Machine Learning.",
       "Building and deploying full-stack web applications with React.js, Node.js, Express.js, EJS, and MongoDB.",
-      "Actively strengthening Data Structures and Algorithms skills using C++.",
+      "Solved 96 DSA problems on LeetCode and earned the 50+ Days Badge using C++.",
     ],
   },
 };
