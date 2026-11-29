@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akshara P — Software Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Akshara P, Software Developer and BE Artificial Intelligence & Machine Learning student in Bengaluru. Full-stack web applications in React, Node.js, Express.js, EJS, and MongoDB."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="Akshara P home">
+          <span class="brand-mark" aria-hidden="true">AP</span>
+          <span class="brand-text">Akshara P</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#education" class="nav-link">Education</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="theme-switch" role="group" aria-label="Color theme">
+            <button
+              type="button"
+              class="theme-option"
+              data-theme-value="light"
+              aria-pressed="true"
+              title="Switch to Light Mode"
+            >
+              <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <span>Light</span>
+            </button>
+            <button
+              type="button"
+              class="theme-option"
+              data-theme-value="dark"
+              aria-pressed="false"
+              title="Switch to Dark Mode"
+            >
+              <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+              <span>Dark</span>
+            </button>
+          </div>
+
+          <a href="#contact" class="btn btn-primary btn-sm header-cta">Get in Touch</a>
+
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-nav" id="mobile-nav" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#about" class="mobile-nav-link">About</a>
+          <a href="#projects" class="mobile-nav-link">Projects</a>
+          <a href="#skills" class="mobile-nav-link">Skills</a>
+          <a href="#education" class="mobile-nav-link">Education</a>
+          <a href="#contact" class="mobile-nav-link">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section class="hero" id="about">
+        <div class="container">
+          <div class="hero-content">
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="hero-availability">Open to Software Development Internships &amp; Roles</span>
+            </div>
+
+            <h1 class="hero-title">
+              Hi, I’m <span class="accent-text" id="hero-name">Akshara P</span>.
+              <br />
+              <span class="hero-subtitle-line">Software Developer building practical full-stack web apps.</span>
+            </h1>
+
+            <p class="hero-summary" id="hero-summary"></p>
+
+            <div class="hero-actions" id="hero-actions">
+              <a href="#projects" class="btn btn-primary">
+                Explore Projects
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <a
+                href="https://linkedin.com/in/akshara-p-441674381"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+                id="hero-linkedin"
+              >
+                LinkedIn Profile
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+              <a href="mailto:aksharaguru123@gmail.com" class="btn btn-ghost" id="hero-email">
+                aksharaguru123@gmail.com
+              </a>
+            </div>
+
+            <div class="hero-meta">
+              <span class="meta-item">
+                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span id="hero-location">Bengaluru, Karnataka, India</span>
+              </span>
+              <span class="meta-divider" aria-hidden="true">•</span>
+              <span class="meta-item" id="hero-degree">BE in Artificial Intelligence &amp; Machine Learning</span>
+            </div>
+          </div>
+
+          <div class="highlights-grid" id="highlights-grid" aria-label="Key academic and engineering highlights"></div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-header section-header-row">
+            <div>
+              <p class="section-eyebrow">Selected Work</p>
+              <h2 class="section-title">Featured Projects</h2>
+              <p class="section-subtitle">
+                Full-stack web applications integrating clean interfaces with Express.js, Node.js, and database services.
+              </p>
+            </div>
+
+            <div class="filter-group" role="tablist" aria-label="Filter projects by technology">
+              <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+                All (3)
+              </button>
+              <button type="button" class="filter-btn" data-filter="fullstack-react" role="tab" aria-selected="false">
+                React &amp; MERN
+              </button>
+              <button type="button" class="filter-btn" data-filter="server-rendered" role="tab" aria-selected="false">
+                Node &amp; EJS
+              </button>
+            </div>
+          </div>
+
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section class="section section-tinted" id="skills">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Capabilities</p>
+            <h2 class="section-title">Technical Skills</h2>
+            <p class="section-subtitle">
+              Core technologies and computer science foundations applied across full-stack engineering and ongoing coursework.
+            </p>
+          </div>
+
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- Education Section -->
+      <section class="section" id="education">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Academic Background</p>
+            <h2 class="section-title">Education &amp; Focus</h2>
+          </div>
+
+          <div class="education-card" id="education-card"></div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="section section-tinted" id="contact">
+        <div class="container">
+          <div class="contact-layout">
+            <div class="contact-info">
+              <p class="section-eyebrow">Contact</p>
+              <h2 class="section-title">Let’s Connect</h2>
+              <p class="section-subtitle">
+                I’m actively seeking software engineering internships, collaborative builds, and developer opportunities. Reach out directly via email, phone, or LinkedIn.
+              </p>
+
+              <div class="contact-cards">
+                <div class="contact-item">
+                  <div class="contact-item-meta">
+                    <span class="contact-label">Email</span>
+                    <a href="mailto:aksharaguru123@gmail.com" class="contact-value" id="contact-email-link">
+                      aksharaguru123@gmail.com
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    data-copy="aksharaguru123@gmail.com"
+                    aria-label="Copy email address"
+                  >
+                    Copy
+                  </button>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-item-meta">
+                    <span class="contact-label">Phone</span>
+                    <a href="tel:7010268337" class="contact-value" id="contact-phone-link">7010268337</a>
+                  </div>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    data-copy="7010268337"
+                    aria-label="Copy phone number"
+                  >
+                    Copy
+                  </button>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-item-meta">
+                    <span class="contact-label">LinkedIn</span>
+                    <a
+                      href="https://linkedin.com/in/akshara-p-441674381"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="contact-value"
+                    >
+                      linkedin.com/in/akshara-p-441674381
+                    </a>
+                  </div>
+                  <a
+                    href="https://linkedin.com/in/akshara-p-441674381"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="copy-btn"
+                  >
+                    Open
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contact-form" aria-label="Quick message composer">
+              <h3 class="form-title">Send a Quick Message</h3>
+              <p class="form-subtitle">Opens your default email client pre-addressed to Akshara P.</p>
+
+              <div class="form-field">
+                <label for="sender-name">Your Name</label>
+                <input type="text" id="sender-name" name="name" placeholder="e.g., Recruiter / Hiring Manager" required />
+              </div>
+
+              <div class="form-field">
+                <label for="message-subject">Subject</label>
+                <input type="text" id="message-subject" name="subject" placeholder="Software Developer Opportunity" required />
+              </div>
+
+              <div class="form-field">
+                <label for="message-body">Message</label>
+                <textarea
+                  id="message-body"
+                  name="message"
+                  rows="4"
+                  placeholder="Hi Akshara, I came across your portfolio and would like to connect regarding..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Compose Email</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">&copy; <span id="footer-year"></span> Akshara P. Built with care in Bengaluru.</p>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div class="modal-backdrop" id="project-modal" hidden aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <div>
+            <p class="modal-eyebrow" id="modal-category"></p>
+            <h3 class="modal-title" id="modal-title"></h3>
+          </div>
+          <button type="button" class="icon-btn" id="modal-close" aria-label="Close project details">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="portfolio-data.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
