@@ -64,7 +64,7 @@ window.PORTFOLIO_DATA = {
       ],
       deploymentNotes: "Deployed with Vercel, Render, and MongoDB Atlas.",
       githubUrl: "https://github.com/vasakb/uber-clone-",
-      liveUrl: "https://uber-clone-frontend-7tumnfipw-aksharaguru123-3517s-projects.vercel.app/",
+      liveUrl: "https://myuber-clone-frontend-seven.vercel.app/",
     },
     {
       id: "ecommerce-website",
