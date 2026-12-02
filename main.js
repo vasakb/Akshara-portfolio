@@ -132,7 +132,16 @@
   function buildProjectLinksHtml(project) {
     const links = [];
 
-    if (project.liveUrl) {
+    if (project.demoVideo) {
+      links.push(
+        `<button type="button" class="link-pill link-pill-primary" data-open-video="${escapeHtml(project.id)}">Live Demo &#9654;</button>`
+      );
+      if (project.liveUrl) {
+        links.push(
+          `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="link-pill projects-links-btn">Project Link &nearr;</a>`
+        );
+      }
+    } else if (project.liveUrl) {
       links.push(
         `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="link-pill link-pill-primary">Live Demo &nearr;</a>`
       );
@@ -311,8 +320,53 @@
     modalClose.focus();
   }
 
+  function openVideoModal(projectId) {
+    const project = data.projects.find((p) => p.id === projectId);
+    if (!project || !project.demoVideo || !modal) return;
+
+    lastFocusedEl = document.activeElement;
+    modalCategory.textContent = `${project.categoryLabel} • Live Demo`;
+    modalTitle.textContent = project.title;
+
+    const actionLinks = [];
+    if (project.liveUrl) {
+      actionLinks.push(
+        `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="link-pill link-pill-primary projects-links-btn">Project Link &nearr;</a>`
+      );
+    }
+    if (project.githubUrl) {
+      actionLinks.push(
+        `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="link-pill">GitHub &nearr;</a>`
+      );
+    }
+
+    modalBody.innerHTML = `
+      <div class="modal-video-wrap">
+        <video class="modal-video" controls autoplay playsinline preload="metadata">
+          <source src="${escapeHtml(project.demoVideo)}" type="video/mp4" />
+          Your browser does not support HTML5 video playback.
+        </video>
+      </div>
+      <div class="project-links" style="margin-top:18px;">
+        ${actionLinks.join("")}
+      </div>
+    `;
+
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    modalClose.focus();
+  }
+
   function closeProjectModal() {
     if (!modal || modal.hidden) return;
+    const activeVideo = modalBody ? modalBody.querySelector("video") : null;
+    if (activeVideo) {
+      activeVideo.pause();
+    }
+    if (modalBody) {
+      modalBody.innerHTML = "";
+    }
     modal.hidden = true;
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -360,9 +414,23 @@
 
     if (projectsGrid) {
       projectsGrid.addEventListener("click", (event) => {
+        const videoTrigger = event.target.closest("[data-open-video]");
+        if (videoTrigger) {
+          openVideoModal(videoTrigger.getAttribute("data-open-video"));
+          return;
+        }
         const trigger = event.target.closest("[data-open-project]");
         if (trigger) {
           openProjectModal(trigger.getAttribute("data-open-project"));
+        }
+      });
+    }
+
+    if (modalBody) {
+      modalBody.addEventListener("click", (event) => {
+        const videoTrigger = event.target.closest("[data-open-video]");
+        if (videoTrigger) {
+          openVideoModal(videoTrigger.getAttribute("data-open-video"));
         }
       });
     }
