@@ -119,7 +119,7 @@ window.PORTFOLIO_DATA = {
         "Integrates Gemini AI for personalized workout routines and intelligent food nutrition analysis.",
       ],
       deploymentNotes: "Built with React Native, Expo, TypeScript, MediaPipe & Gemini AI for Smart India Hackathon 2026.",
-      youtubeId: "9Kmy4n54zm8",
+      demoVideo: "videos/fitpilot-demo.mp4",
       liveUrl: "https://www.youtube.com/watch?v=9Kmy4n54zm8",
       featured: true,
     },
