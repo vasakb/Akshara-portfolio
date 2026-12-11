@@ -7,9 +7,9 @@ window.PORTFOLIO_DATA = {
     role: "Software Developer",
     degreeTag: "B.E. – Artificial Intelligence & Machine Learning (2025 – 2029)",
     location: "Bengaluru, Karnataka",
-    availability: "Open to Software Development Internships & Opportunities",
+    availability: "Open to Software Development Internships & Roles",
     summary:
-      "Aspiring Software Developer pursuing a B.E. in Artificial Intelligence and Machine Learning, with hands-on experience building full-stack web applications using React.js, Node.js, Express.js, EJS, and MongoDB. Experienced in developing frontend interfaces, backend functionality, and integrating application components. Actively strengthening Data Structures and Algorithms skills using C++ (96+ problems solved on LeetCode) while exploring AI/ML fundamentals.",
+      "Software Developer pursuing a B.E. in Artificial Intelligence and Machine Learning, with hands-on experience building full-stack web & AI mobile applications (React.js, React Native, Node.js, Express.js, MongoDB) and contributing merged PRs to Layer5 & Meshery open-source projects. Solved 96+ DSA problems in C++ on LeetCode.",
     email: "aksharaguru123@gmail.com",
     phone: "7010268337",
     linkedin: "https://linkedin.com/in/akshara-p-441674381",
@@ -20,10 +20,67 @@ window.PORTFOLIO_DATA = {
 
   highlights: [
     { value: "8.4 / 10", label: "First Year CGPA" },
-    { value: "3", label: "Deployed Web Apps" },
-    { value: "96", label: "LeetCode Problems Solved" },
-    { value: "50+ Days", label: "LeetCode Consistency Badge" },
+    { value: "4", label: "Featured Projects (SIH '26)" },
+    { value: "8+", label: "Merged OSS PRs (Layer5)" },
+    { value: "96+", label: "LeetCode Problems Solved" },
   ],
+
+  openSource: {
+    eyebrow: "Open-Source Contributions",
+    title: "Layer5 & Meshery",
+    subtitle:
+      "Active open-source contributor with 8 merged pull requests across Layer5, Meshery ecosystem docs, and production web codebases — focused on UI engineering, accessibility, dark-mode polish, and collaborative code reviews.",
+    stats: [
+      { value: "8", label: "Merged Pull Requests" },
+      { value: "Layer5 & Meshery", label: "CNCF Cloud-Native Ecosystem" },
+      { value: "UI / A11y / Bugfix", label: "Core Contribution Areas" },
+    ],
+    prs: [
+      {
+        repo: "layer5io/layer5",
+        number: "#8719",
+        title: 'Fix "Recent" sort by including frontmatter.date in DataWrapper query',
+        tag: "Data & Query",
+        url: "https://github.com/layer5io/layer5/pull/8719",
+      },
+      {
+        repo: "layer5io/layer5",
+        number: "#8631",
+        title: "Use react-slick responsive breakpoints in RelatedResources carousel",
+        tag: "Responsive UI",
+        url: "https://github.com/layer5io/layer5/pull/8631",
+      },
+      {
+        repo: "layer5io/layer5",
+        number: "#8627",
+        title: "Fix Recent sort dropdown dark-mode visibility and chevron padding",
+        tag: "Dark Mode & UI",
+        url: "https://github.com/layer5io/layer5/pull/8627",
+      },
+      {
+        repo: "layer5io/layer5",
+        number: "#8618",
+        title: "Make filter toggles and Clear Filters accessible semantic buttons",
+        tag: "Accessibility",
+        url: "https://github.com/layer5io/layer5/pull/8618",
+      },
+      {
+        repo: "layer5io/layer5",
+        number: "#8597",
+        title: "Fix invalid nested anchor tags and whitespace IDs in Handbook pages",
+        tag: "Bug Fix",
+        url: "https://github.com/layer5io/layer5/pull/8597",
+      },
+      {
+        repo: "layer5io/docs",
+        number: "#1392",
+        title: "Hide carousel controls and indicators for single-slide views",
+        tag: "Docs & UI",
+        url: "https://github.com/layer5io/docs/pull/1392",
+      },
+    ],
+    profileUrl: "https://github.com/vasakb",
+  },
 
   codingProfiles: [
     {
@@ -31,23 +88,43 @@ window.PORTFOLIO_DATA = {
       handle: "ZAJaFlp8YM",
       url: "https://leetcode.com/u/ZAJaFlp8YM/",
       summary: "Consistent Data Structures & Algorithms practice in C++.",
-      badges: ["96 Problems Solved", "50+ Days Badge"],
+      badges: ["96+ Problems Solved", "50+ Days Badge"],
       ctaLabel: "View LeetCode",
     },
     {
       platform: "GitHub",
       handle: "@vasakb",
       url: "https://github.com/vasakb",
-      summary: "Source code, full-stack web applications, and ongoing builds.",
-      badges: ["Full-Stack Projects", "React • Node.js • EJS"],
+      summary: "Full-stack & AI projects, plus 8 merged open-source PRs in Layer5 & Meshery.",
+      badges: ["8+ Merged OSS PRs", "Layer5 • React • Node.js"],
       ctaLabel: "View GitHub",
     },
   ],
 
   projects: [
     {
-      id: "uber-clone",
+      id: "fitbyte-fitpilot",
       number: "01",
+      category: "ai-mobile",
+      categoryLabel: "SIH 2026 • AI & React Native",
+      title: "FitByte – FitPilot (Smart India Hackathon 2026)",
+      tagline:
+        "AI-powered fitness coach using Expo Camera + MediaPipe body-landmark tracking for real-time form feedback, rep counting, and Gemini AI nutrition/workout plans.",
+      description:
+        "Proposed and built for Smart India Hackathon 2026: an AI-powered mobile fitness application using React Native, Expo, TypeScript, MediaPipe, and Gemini AI to deliver real-time exercise posture correction and personalized coaching.",
+      stack: ["React Native", "Expo", "TypeScript", "MediaPipe", "Gemini AI"],
+      highlights: [
+        "Captures live exercise movements via the Expo camera and uses MediaPipe to detect 3D body landmarks and compute joint angles in real time.",
+        "Provides instant posture/form feedback and automatic repetition counting across exercises without manual input.",
+        "Integrates Gemini AI for personalized workout routines and intelligent food nutrition analysis.",
+      ],
+      deploymentNotes: "Built with React Native, Expo, TypeScript, MediaPipe & Gemini AI for Smart India Hackathon 2026.",
+      demoVideo: "videos/fitpilot-demo.mp4",
+      featured: true,
+    },
+    {
+      id: "uber-clone",
+      number: "02",
       category: "fullstack-react",
       categoryLabel: "Full-Stack • React & Socket.IO",
       title: "Uber Clone",
@@ -69,7 +146,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "ecommerce-website",
-      number: "02",
+      number: "03",
       category: "server-rendered",
       categoryLabel: "Full-Stack • Server-Side Rendered",
       title: "Scatch — Handbag E-Commerce Website",
@@ -90,7 +167,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "lost-and-found",
-      number: "03",
+      number: "04",
       category: "server-rendered",
       categoryLabel: "Full-Stack • Server-Side Rendered",
       title: "Lost & Found Website",
@@ -115,31 +192,27 @@ window.PORTFOLIO_DATA = {
     {
       title: "Languages & Frontend",
       subtitle: "Core programming & interface development",
-      items: ["JavaScript", "C++", "React.js", "HTML5", "CSS3"],
+      items: ["C++", "JavaScript", "TypeScript", "Python", "React.js", "React Native", "HTML5", "CSS3", "EJS"],
     },
     {
       title: "Backend & Databases",
       subtitle: "Server logic, real-time APIs & persistence",
-      items: ["Node.js", "Express.js", "EJS", "MongoDB", "Mongoose", "Socket.IO", "Multer"],
+      items: ["Node.js", "Express.js", "MongoDB", "Mongoose", "Socket.IO", "Multer"],
     },
     {
-      title: "Core CS Concepts",
-      subtitle: "Architecture & problem solving",
+      title: "AI / ML & Mobile",
+      subtitle: "Computer vision, LLMs & cross-platform apps",
+      items: ["MediaPipe", "Gemini AI", "Expo", "Real-Time Pose Tracking"],
+    },
+    {
+      title: "CS & Developer Workflow",
+      subtitle: "Problem solving, auth & open-source collaboration",
       items: [
-        "Data Structures and Algorithms",
-        "CRUD Operations",
+        "Data Structures & Algorithms",
         "JWT Authentication",
-        "Full-Stack Development",
-      ],
-    },
-    {
-      title: "AI / ML & Developer Tools",
-      subtitle: "Emerging focus & workflow",
-      items: [
-        "AI/ML Fundamentals (Currently Learning)",
-        "Exploring Beginner-Level ML Projects",
-        "Git",
-        "GitHub",
+        "CRUD & REST APIs",
+        "Git & GitHub",
+        "Open-Source Code Reviews",
       ],
     },
   ],
@@ -153,8 +226,9 @@ window.PORTFOLIO_DATA = {
     details: "CGPA: 8.4/10 (First Year)",
     focusPoints: [
       "Pursuing undergraduate engineering studies in Artificial Intelligence and Machine Learning.",
-      "Building and deploying full-stack web applications with React.js, Node.js, Express.js, EJS, and MongoDB.",
-      "Solved 96 DSA problems on LeetCode and earned the 50+ Days Badge using C++.",
+      "Contributed 8 merged pull requests across Layer5, Meshery ecosystem docs, and open-source web projects.",
+      "Built FitByte – FitPilot for Smart India Hackathon 2026 alongside deployed full-stack MERN/EJS apps.",
+      "Solved 96+ DSA problems on LeetCode and earned the 50+ Days Badge using C++.",
     ],
   },
 };

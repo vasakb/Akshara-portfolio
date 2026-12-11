@@ -1233,3 +1233,315 @@ textarea {
     padding: 6px 9px;
   }
 }
+
+
+/* ==========================================================================
+   Hero 3D Layout & Spatial Canvas
+   ========================================================================== */
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.hero-3d-stage {
+  perspective: 1100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-3d-card {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 30% 25%, rgba(15, 118, 110, 0.14), transparent 60%),
+    linear-gradient(145deg, var(--surface) 0%, var(--bg-tinted) 100%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .hero-3d-card {
+  background: radial-gradient(circle at 30% 25%, rgba(45, 212, 191, 0.14), transparent 60%),
+    linear-gradient(145deg, var(--surface-elevated) 0%, var(--surface) 100%);
+}
+
+.hero-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-3d-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.hero-3d-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transform: translateZ(34px);
+}
+
+[data-theme="dark"] .hero-3d-chip {
+  background: rgba(19, 29, 38, 0.82);
+}
+
+.hero-3d-chip-top {
+  top: 18px;
+  left: 18px;
+}
+
+.hero-3d-chip-bottom {
+  bottom: 18px;
+  right: 18px;
+}
+
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* ==========================================================================
+   Subtle 3D Tilt & Specular Sheen on Cards
+   ========================================================================== */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.22s ease;
+}
+
+.tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(15, 118, 110, 0.1),
+    transparent 60%
+  );
+  transition: opacity 0.25s ease;
+}
+
+[data-theme="dark"] .tilt-card::after {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(45, 212, 191, 0.12),
+    transparent 60%
+  );
+}
+
+.tilt-card:hover::after {
+  opacity: 1;
+}
+
+.project-card-featured {
+  border-color: rgba(15, 118, 110, 0.38);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .project-card-featured {
+  border-color: rgba(45, 212, 191, 0.35);
+}
+
+.project-featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Open Source Contributions Section
+   ========================================================================== */
+.oss-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.oss-stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.oss-stat-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.oss-stat-label {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.oss-prs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.oss-pr-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.oss-pr-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.oss-pr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oss-pr-repo {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.oss-pr-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+}
+
+.oss-pr-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.oss-pr-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.oss-pr-merged {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #059669;
+}
+
+[data-theme="dark"] .oss-pr-merged {
+  color: #34d399;
+}
+
+/* ==========================================================================
+   Scroll 3D Reveal
+   ========================================================================== */
+.reveal-3d {
+  opacity: 0;
+  transform: perspective(900px) translateY(18px) rotateX(4deg);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-3d.is-visible {
+  opacity: 1;
+  transform: perspective(900px) translateY(0) rotateX(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-3d {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .tilt-card,
+  .hero-3d-card {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-3d-card {
+    max-width: 340px;
+  }
+
+  .oss-prs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .oss-stats-grid,
+  .oss-prs-grid {
+    grid-template-columns: 1fr;
+  }
+}

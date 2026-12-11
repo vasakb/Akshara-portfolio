@@ -12,6 +12,8 @@
   const skillsGrid = document.getElementById("skills-grid");
   const profilesGrid = document.getElementById("profiles-grid");
   const highlightsGrid = document.getElementById("highlights-grid");
+  const ossStatsGrid = document.getElementById("oss-stats-grid");
+  const ossPrsGrid = document.getElementById("oss-prs-grid");
   const educationCard = document.getElementById("education-card");
   const filterButtons = document.querySelectorAll(".filter-btn");
 
@@ -120,7 +122,7 @@
       highlightsGrid.innerHTML = highlights
         .map(
           (item) => `
-          <div class="highlight-card">
+          <div class="highlight-card tilt-card">
             <div class="highlight-value">${escapeHtml(item.value)}</div>
             <div class="highlight-label">${escapeHtml(item.label)}</div>
           </div>`
@@ -171,11 +173,16 @@
     projectsGrid.innerHTML = list
       .map((project) => {
         const topBullets = project.highlights.slice(0, 3);
+        const featuredClass = project.featured ? " project-card-featured" : "";
+        const featuredBadge = project.featured
+          ? `<span class="project-featured-badge">SIH 2026 Featured</span>`
+          : "";
         return `
-          <article class="project-card" data-project-id="${escapeHtml(project.id)}">
+          <article class="project-card tilt-card reveal-3d${featuredClass}" data-project-id="${escapeHtml(project.id)}">
             <div class="project-top">
               <span class="project-number">${escapeHtml(project.number)}</span>
               <span class="project-category">${escapeHtml(project.categoryLabel)}</span>
+              ${featuredBadge}
             </div>
 
             <h3 class="project-title">${escapeHtml(project.title)}</h3>
@@ -213,7 +220,7 @@
     skillsGrid.innerHTML = data.skills
       .map(
         (group) => `
-        <div class="skill-card">
+        <div class="skill-card tilt-card reveal-3d">
           <h3 class="skill-card-title">${escapeHtml(group.title)}</h3>
           <p class="skill-card-subtitle">${escapeHtml(group.subtitle)}</p>
           <div class="skill-tags">
@@ -230,7 +237,7 @@
     profilesGrid.innerHTML = data.codingProfiles
       .map(
         (item) => `
-        <div class="profile-card">
+        <div class="profile-card tilt-card reveal-3d">
           <div>
             <div class="profile-card-head">
               <h3 class="profile-platform">${escapeHtml(item.platform)}</h3>
@@ -254,6 +261,59 @@
         </div>`
       )
       .join("");
+  }
+
+  function renderOpenSource() {
+    const oss = data.openSource;
+    if (!oss) return;
+
+    const eyebrow = document.getElementById("oss-eyebrow");
+    const title = document.getElementById("oss-title");
+    const subtitle = document.getElementById("oss-subtitle");
+    const ghLink = document.getElementById("oss-github-link");
+
+    if (eyebrow) eyebrow.textContent = oss.eyebrow;
+    if (title) title.textContent = oss.title;
+    if (subtitle) subtitle.textContent = oss.subtitle;
+    if (ghLink && oss.profileUrl) ghLink.href = oss.profileUrl;
+
+    if (ossStatsGrid && Array.isArray(oss.stats)) {
+      ossStatsGrid.innerHTML = oss.stats
+        .map(
+          (stat) => `
+          <div class="oss-stat-card tilt-card reveal-3d">
+            <div class="oss-stat-value">${escapeHtml(stat.value)}</div>
+            <div class="oss-stat-label">${escapeHtml(stat.label)}</div>
+          </div>`
+        )
+        .join("");
+    }
+
+    if (ossPrsGrid && Array.isArray(oss.prs)) {
+      ossPrsGrid.innerHTML = oss.prs
+        .map(
+          (pr) => `
+          <a
+            href="${escapeHtml(pr.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="oss-pr-card tilt-card reveal-3d"
+          >
+            <div>
+              <div class="oss-pr-head">
+                <span class="oss-pr-repo">${escapeHtml(pr.repo)} ${escapeHtml(pr.number)}</span>
+                <span class="oss-pr-tag">${escapeHtml(pr.tag)}</span>
+              </div>
+              <h3 class="oss-pr-title">${escapeHtml(pr.title)}</h3>
+            </div>
+            <div class="oss-pr-footer">
+              <span class="oss-pr-merged">● Merged</span>
+              <span>View PR &nearr;</span>
+            </div>
+          </a>`
+        )
+        .join("");
+    }
   }
 
   function renderEducation() {
@@ -409,6 +469,8 @@
         btn.classList.add("active");
         btn.setAttribute("aria-selected", "true");
         renderProjects(btn.dataset.filter || "all");
+        initScrollReveal();
+        init3DTilt();
       });
     });
 
@@ -482,14 +544,248 @@
     }
   }
 
+  /* ------------------------------------------------------------------------
+     Subtle 3D Card Tilt & Specular Sheen
+     ------------------------------------------------------------------------ */
+  function init3DTilt() {
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canHover =
+      window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reducedMotion || !canHover) return;
+
+    const cards = document.querySelectorAll(".tilt-card, .hero-3d-card");
+    cards.forEach((card) => {
+      if (card.dataset.tiltBound === "true") return;
+      card.dataset.tiltBound = "true";
+
+      const maxTilt = card.classList.contains("hero-3d-card") ? 7 : 4;
+
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const px = (x / rect.width) * 2 - 1;
+        const py = (y / rect.height) * 2 - 1;
+
+        const rotateY = px * maxTilt;
+        const rotateX = -py * maxTilt;
+
+        card.style.setProperty("--mx", `${x.toFixed(1)}px`);
+        card.style.setProperty("--my", `${y.toFixed(1)}px`);
+        card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(2px)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3D Scroll Reveal
+     ------------------------------------------------------------------------ */
+  function initScrollReveal() {
+    const items = document.querySelectorAll(".reveal-3d");
+    if (!items.length) return;
+
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    items.forEach((el) => {
+      if (!el.classList.contains("is-visible")) {
+        observer.observe(el);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Interactive 3D Icosahedron / Neural Mesh in Hero
+     ------------------------------------------------------------------------ */
+  function initHero3DCanvas() {
+    const canvas = document.getElementById("hero-3d-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const phi = (1 + Math.sqrt(5)) / 2;
+    const rawVerts = [
+      [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+      [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+      [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1],
+    ];
+    const verts = rawVerts.map(([x, y, z]) => {
+      const len = Math.hypot(x, y, z);
+      return { x: x / len, y: y / len, z: z / len };
+    });
+
+    const edges = [];
+    for (let i = 0; i < verts.length; i++) {
+      for (let j = i + 1; j < verts.length; j++) {
+        const d = Math.hypot(
+          verts[i].x - verts[j].x,
+          verts[i].y - verts[j].y,
+          verts[i].z - verts[j].z
+        );
+        if (d < 1.15) edges.push([i, j]);
+      }
+    }
+
+    // Inner core octahedron for layered 3D depth
+    const innerVerts = [
+      { x: 0.45, y: 0, z: 0 }, { x: -0.45, y: 0, z: 0 },
+      { x: 0, y: 0.45, z: 0 }, { x: 0, y: -0.45, z: 0 },
+      { x: 0, y: 0, z: 0.45 }, { x: 0, y: 0, z: -0.45 },
+    ];
+    const innerEdges = [
+      [0, 2], [0, 3], [0, 4], [0, 5],
+      [1, 2], [1, 3], [1, 4], [1, 5],
+      [2, 4], [4, 3], [3, 5], [5, 2],
+    ];
+
+    let angleY = 0.4;
+    let angleX = 0.25;
+    let targetVelY = 0.0045;
+    let targetVelX = 0.002;
+
+    const card = document.getElementById("hero-3d-card");
+    if (card && !reducedMotion) {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        targetVelY = 0.004 + nx * 0.014;
+        targetVelX = 0.002 - ny * 0.012;
+      });
+      card.addEventListener("mouseleave", () => {
+        targetVelY = 0.0045;
+        targetVelX = 0.002;
+      });
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function project(v, w, h, scale) {
+      const cosY = Math.cos(angleY);
+      const sinY = Math.sin(angleY);
+      const cosX = Math.cos(angleX);
+      const sinX = Math.sin(angleX);
+
+      const x1 = v.x * cosY - v.z * sinY;
+      const z1 = v.x * sinY + v.z * cosY;
+      const y2 = v.y * cosX - z1 * sinX;
+      const z2 = v.y * sinX + z1 * cosX;
+
+      const fov = 3.2;
+      const perspective = fov / (fov - z2);
+      return {
+        x: w / 2 + x1 * scale * perspective,
+        y: h / 2 + y2 * scale * perspective,
+        z: z2,
+      };
+    }
+
+    function draw() {
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      if (!w || !h) return;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const isDark = root.getAttribute("data-theme") === "dark";
+      const accentRgb = isDark ? "45, 212, 191" : "15, 118, 110";
+      const scale = Math.min(w, h) * 0.34;
+
+      const projOuter = verts.map((v) => project(v, w, h, scale));
+      const projInner = innerVerts.map((v) => project(v, w, h, scale));
+
+      // Draw inner core edges
+      innerEdges.forEach(([a, b]) => {
+        const p1 = projInner[a];
+        const p2 = projInner[b];
+        ctx.strokeStyle = `rgba(${accentRgb}, 0.22)`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+      });
+
+      // Draw outer edges with depth-based opacity
+      edges.forEach(([a, b]) => {
+        const p1 = projOuter[a];
+        const p2 = projOuter[b];
+        const depth = (p1.z + p2.z) * 0.5;
+        const alpha = Math.max(0.16, Math.min(0.75, 0.42 + depth * 0.3));
+        ctx.strokeStyle = `rgba(${accentRgb}, ${alpha.toFixed(2)})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+      });
+
+      // Draw nodes
+      projOuter.forEach((p) => {
+        const alpha = Math.max(0.3, Math.min(0.95, 0.58 + p.z * 0.35));
+        const radius = Math.max(2.2, 3.6 + p.z * 1.4);
+        ctx.fillStyle = `rgba(${accentRgb}, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      if (!reducedMotion) {
+        angleY += targetVelY;
+        angleX += targetVelX;
+        requestAnimationFrame(draw);
+      }
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    draw();
+  }
+
   function init() {
     initTheme();
     renderProfile();
     renderProjects("all");
+    renderOpenSource();
     renderSkills();
     renderCodingProfiles();
     renderEducation();
     bindEvents();
+    initScrollReveal();
+    init3DTilt();
+    initHero3DCanvas();
 
     const yearEl = document.getElementById("footer-year");
     if (yearEl) {
