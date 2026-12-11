@@ -132,13 +132,13 @@
   function buildProjectLinksHtml(project) {
     const links = [];
 
-    if (project.demoVideo) {
+    if (project.demoVideo || project.youtubeId) {
       links.push(
         `<button type="button" class="link-pill link-pill-primary" data-open-video="${escapeHtml(project.id)}">Live Demo &#9654;</button>`
       );
       if (project.liveUrl) {
         links.push(
-          `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="link-pill projects-links-btn">Project Link &nearr;</a>`
+          `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="link-pill projects-links-btn">${project.youtubeId ? "Watch on YouTube" : "Project Link"} &nearr;</a>`
         );
       }
     } else if (project.liveUrl) {
@@ -380,7 +380,7 @@
 
   function openVideoModal(projectId) {
     const project = data.projects.find((p) => p.id === projectId);
-    if (!project || !project.demoVideo || !modal) return;
+    if (!project || (!project.demoVideo && !project.youtubeId) || !modal) return;
 
     lastFocusedEl = document.activeElement;
     modalCategory.textContent = `${project.categoryLabel} • Live Demo`;
@@ -389,7 +389,7 @@
     const actionLinks = [];
     if (project.liveUrl) {
       actionLinks.push(
-        `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="link-pill link-pill-primary projects-links-btn">Project Link &nearr;</a>`
+        `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="link-pill link-pill-primary projects-links-btn">${project.youtubeId ? "Watch on YouTube" : "Project Link"} &nearr;</a>`
       );
     }
     if (project.githubUrl) {
@@ -398,13 +398,26 @@
       );
     }
 
+    const mediaHtml = project.youtubeId
+      ? `<div class="modal-video-wrap modal-video-embed">
+          <iframe
+            class="modal-video-iframe"
+            src="https://www.youtube.com/embed/${encodeURIComponent(project.youtubeId)}?autoplay=1&rel=0"
+            title="${escapeHtml(project.title)} Demo Video"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>`
+      : `<div class="modal-video-wrap">
+          <video class="modal-video" controls autoplay playsinline preload="metadata">
+            <source src="${escapeHtml(project.demoVideo)}" type="video/mp4" />
+            Your browser does not support HTML5 video playback.
+          </video>
+        </div>`;
+
     modalBody.innerHTML = `
-      <div class="modal-video-wrap">
-        <video class="modal-video" controls autoplay playsinline preload="metadata">
-          <source src="${escapeHtml(project.demoVideo)}" type="video/mp4" />
-          Your browser does not support HTML5 video playback.
-        </video>
-      </div>
+      ${mediaHtml}
       <div class="project-links" style="margin-top:18px;">
         ${actionLinks.join("")}
       </div>
