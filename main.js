@@ -555,6 +555,18 @@
     if (reducedMotion || !canHover) return;
 
     const cards = document.querySelectorAll(".tilt-card, .hero-3d-card");
+
+    if (document.body.dataset.cursorBound !== "true") {
+      document.body.dataset.cursorBound = "true";
+      window.addEventListener(
+        "mousemove",
+        (e) => {
+          root.style.setProperty("--cursor-x", `${e.clientX}px`);
+          root.style.setProperty("--cursor-y", `${e.clientY}px`);
+        },
+        { passive: true }
+      );
+    }
     cards.forEach((card) => {
       if (card.dataset.tiltBound === "true") return;
       card.dataset.tiltBound = "true";
