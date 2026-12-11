@@ -43,9 +43,7 @@
 
   function initTheme() {
     const saved = localStorage.getItem("portfolio-theme");
-    const prefersDark =
-      window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    applyTheme(saved || (prefersDark ? "dark" : "light"));
+    applyTheme(saved || "dark");
   }
 
   /* ------------------------------------------------------------------------
@@ -786,6 +784,35 @@
     draw();
   }
 
+  /* ------------------------------------------------------------------------
+     Disappear & Appear Rotating Hero Text
+     ------------------------------------------------------------------------ */
+  function initRotatingText() {
+    const el = document.getElementById("rotating-phrase");
+    if (!el) return;
+
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) return;
+
+    const phrases = [
+      "full-stack web apps.",
+      "AI-powered mobile coaches.",
+      "Layer5 & Meshery open-source UI.",
+      "real-time Socket.IO systems.",
+    ];
+    let index = 0;
+
+    setInterval(() => {
+      el.classList.add("is-fading");
+      setTimeout(() => {
+        index = (index + 1) % phrases.length;
+        el.textContent = phrases[index];
+        el.classList.remove("is-fading");
+      }, 340);
+    }, 2800);
+  }
+
   function init() {
     initTheme();
     renderProfile();
@@ -798,6 +825,7 @@
     initScrollReveal();
     init3DTilt();
     initHero3DCanvas();
+    initRotatingText();
 
     const yearEl = document.getElementById("footer-year");
     if (yearEl) {
