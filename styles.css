@@ -385,12 +385,17 @@ textarea {
 }
 
 .hero-title {
-  margin: 0 0 20px;
-  font-size: clamp(1.85rem, 3.3vw, 2.8rem);
+  margin: 0 0 22px;
+  font-size: clamp(2rem, 3.6vw, 3rem);
   font-weight: 800;
-  line-height: 1.18;
+  line-height: 1.15;
   letter-spacing: -0.025em;
   overflow-wrap: break-word;
+}
+
+.hero-greeting {
+  display: block;
+  margin-bottom: 10px;
 }
 
 .accent-text {
@@ -398,16 +403,23 @@ textarea {
 }
 
 .hero-subtitle-line {
-  color: var(--text-primary);
-  font-weight: 700;
-  font-size: clamp(1.35rem, 2.5vw, 2.05rem);
-  display: inline-block;
-  margin-top: 6px;
+  display: block;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
 }
 
 .rotating-phrase {
-  display: inline-block;
+  display: block;
+  min-height: 1.4em;
   color: var(--accent);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.25vw, 1.8rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  margin-top: 2px;
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 

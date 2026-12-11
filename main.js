@@ -810,8 +810,8 @@
 
     const phrases = [
       "full-stack web apps.",
-      "AI-powered mobile coaches.",
-      "Layer5 & Meshery open-source UI.",
+      "AI-powered mobile apps.",
+      "Layer5 & Meshery UI.",
       "real-time Socket.IO systems.",
     ];
     let index = 0;
