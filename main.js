@@ -175,6 +175,9 @@
         const featuredBadge = project.featured
           ? `<span class="project-featured-badge">SIH 2026 Featured</span>`
           : "";
+        const videoNoteHtml = project.videoNote
+          ? `<p class="project-video-note">${escapeHtml(project.videoNote)}</p>`
+          : "";
         return `
           <article class="project-card tilt-card reveal-3d${featuredClass}" data-project-id="${escapeHtml(project.id)}">
             <div class="project-top">
@@ -193,6 +196,8 @@
             <div class="project-stack">
               ${project.stack.map((tech) => `<span class="tech-pill">${escapeHtml(tech)}</span>`).join("")}
             </div>
+
+            ${videoNoteHtml}
 
             <div class="project-footer">
               <div class="project-links">
@@ -416,9 +421,14 @@
           </video>
         </div>`;
 
+    const clarityNote = escapeHtml(
+      project.videoNote || "Tip: View at 0.90–0.95 zoom or fullscreen for best clarity."
+    );
+
     modalBody.innerHTML = `
       ${mediaHtml}
-      <div class="project-links" style="margin-top:18px;">
+      <p class="modal-clarity-note">${clarityNote}</p>
+      <div class="project-links" style="margin-top:14px;">
         ${actionLinks.join("")}
       </div>
     `;
@@ -826,6 +836,120 @@
     }, 2800);
   }
 
+  /* ------------------------------------------------------------------------
+     Ambient Background Particles (Dark & Light Mode)
+     ------------------------------------------------------------------------ */
+  function initAmbientParticles() {
+    const canvas = document.getElementById("bg-particles-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) return;
+
+    let w = 0;
+    let h = 0;
+    const mouse = { x: -9999, y: -9999 };
+    const count = 28;
+    const particles = [];
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function seed() {
+      particles.length = 0;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * (w || 1200),
+          y: Math.random() * (h || 800),
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: 1.2 + Math.random() * 1.6,
+        });
+      }
+    }
+
+    window.addEventListener(
+      "mousemove",
+      (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("mouseleave", () => {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    });
+
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      const isDark = root.getAttribute("data-theme") === "dark";
+      const dotRgb = isDark ? "45, 212, 191" : "15, 118, 110";
+      const dotAlpha = isDark ? 0.34 : 0.2;
+      const lineAlphaMax = isDark ? 0.14 : 0.08;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0) p.x = w;
+        if (p.x > w) p.x = 0;
+        if (p.y < 0) p.y = h;
+        if (p.y > h) p.y = 0;
+
+        // Subtle cursor connection
+        const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (md < 170) {
+          const alpha = (1 - md / 170) * (isDark ? 0.26 : 0.16);
+          ctx.strokeStyle = `rgba(${dotRgb}, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+
+        // Neighbor connections
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 130) {
+            const alpha = (1 - d / 130) * lineAlphaMax;
+            ctx.strokeStyle = `rgba(${dotRgb}, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = `rgba(${dotRgb}, ${dotAlpha})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    resize();
+    seed();
+    window.addEventListener("resize", resize);
+    frame();
+  }
+
   function init() {
     initTheme();
     renderProfile();
@@ -838,6 +962,7 @@
     initScrollReveal();
     init3DTilt();
     initHero3DCanvas();
+    initAmbientParticles();
     initRotatingText();
 
     const yearEl = document.getElementById("footer-year");
