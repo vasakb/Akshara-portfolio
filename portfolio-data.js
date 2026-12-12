@@ -194,7 +194,7 @@ window.PORTFOLIO_DATA = {
     {
       title: "Languages & Frontend",
       subtitle: "Core programming & interface development",
-      items: ["C++", "JavaScript", "TypeScript", "Python", "React.js", "React Native", "HTML5", "CSS3", "EJS"],
+      items: ["C++", "JavaScript", "TypeScript", "Python", "React.js", "React Native", "HTML", "CSS3", "EJS"],
     },
     {
       title: "Backend & Databases",
